@@ -1,0 +1,341 @@
+[11/25/2026 10:12 PM] swe gyi🎻: <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Future Me AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px 15px;
+            margin: 0;
+        }
+
+        .card {
+            max-width: 500px;
+            margin: auto;
+            padding: 30px;
+            background: #1e293b;
+            border-radius: 20px;
+        }
+
+        h1 {
+            color: #a78bfa;
+            font-size: 36px;
+        }
+
+        p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            margin: 10px 0;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #7c3aed;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #334155;
+            border-radius: 15px;
+            display: none;
+            text-align: left;
+        }
+
+        #result h2 {
+            color: #c4b5fd;
+            text-align: center;
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .label {
+            text-align: left;
+            margin-top: 15px;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>Future Me AI</h1>
+
+        <p>
+            Discover the future version of yourself.
+        </p>
+
+        <p>
+            Your future is a story waiting to be created.
+        </p>
+
+        <form id="futureForm">
+
+            <div class="label">Your Age</div>
+
+            <input
+                type="number"
+                id="age"
+                placeholder="Enter your age"
+                min="1"
+                max="120"
+                required
+            >
+
+            <div class="label">Your Skills</div>
+
+            <textarea
+                id="skills"
+                placeholder="Your skills and experience"
+                rows="3"
+                required
+            ></textarea>
+
+            <div class="label">Your Future Dream</div>
+
+            <textarea
+                id="dream"
+                placeholder="What do you want to become?"
+                rows="3"
+                required
+            ></textarea>
+
+            <div class="label">Choose Your Future</div>
+
+            <select id="futureType">
+
+                <option value="random">
+                    Surprise Me
+                </option>
+
+                <option value="successful">
+                    Successful Future
+                </option>
+
+                <option value="peaceful">
+                    Peaceful Future
+                </option>
+
+                <option value="funny">
+                    Funny Chaos Future
+                </option>
+
+                <option value="unexpected">
+                    Unexpected Future
+                </option>
+
+                <option value="comedy">
+                    Hard Luck Comedy
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Discover My Future
+            </button>
+
+        </form>
+
+        <div id="result"></div>
+		<div id="portrait">
+    <button type="button" id="portraitBtn">
+        Generate My Future Portrait
+    </button>
+	<p id="portraitPrompt"></p>
+</div>
+
+    </div>
+
+    <script>
+
+        const form = document.getElementById("futureForm");
+
+        form.addEventListener("submit", function(event) {
+ event.preventDefault();
+
+            const age = document.getElementById("age").value;
+
+            const skills = document.getElementById("skills").value;
+
+            const dream = document.getElementById("dream").value;
+
+            const futureType = document.getElementById("futureType").value;
+
+            const stories = {
+
+                successful: [
+                    "You started a small online business. Slowly, it grew into a successful company.",
+                    "Your skills helped you build a better career and a comfortable life.",
+                    "You became a successful creator and inspired many people."
+                ],
+
+                peaceful: [
+                    "You live in a quiet green place, drinking coffee and enjoying the peaceful morning.",
+                    "You have a simple home, a happy family, and enough time to enjoy life.",
+                    "You spend your days reading books and enjoying the cool weather."
+                ],
+
+                funny: [
+                    "You became a famous AI creator, but your cat became the real boss.",
+                    "You opened an office, but everyone came to your office just to use your free Wi-Fi.",
+                    "You became rich in ideas, but you still cannot find your phone."
+                ],
+
+                unexpected: [
+                    "You started learning something new and discovered a talent you never knew you had.",
+                    "A small hobby unexpectedly became an important part of your life.",
+                    "You moved in a new direction and found happiness somewhere unexpected."
+                ],
+
+                comedy: [
+                    "Your business was so small that you were the CEO, accountant, cleaner, and delivery person.",
+                    "You became a famous entrepreneur, but your office was just a table beside your bed.",
+                    "You worked hard all day, then realized your biggest customer was yourself."
+                ]
+
+            };
+
+            let selectedType = futureType;
+
+            if (selectedType === "random") {
+
+                const types = [
+                    "successful",
+                    "peaceful",
+                    "funny",
+                    "unexpected",
+                    "comedy"
+                ];
+
+                selectedType =
+                    types[Math.floor(Math.random() * types.length)];
+
+            }
+
+            const storyList = stories[selectedType];
+
+            const story =
+                storyList[Math.floor(Math.random() * storyList.length)];
+
+            const result = 
+			 document.getElementById("result")
+
+;
+
+            result.replaceChildren();
+
+            const title = document.createElement("h2");
+
+            title.textContent = "Your Future Story";
+
+            result.appendChild(title);
+
+            const storyText = document.createElement("p");
+
+            storyText.textContent =
+    story + " Your dream is to become " + dream +
+    ". With your skills in " + skills +
+    ", you can take small steps toward that future.";
+
+            result.appendChild(storyText);
+
+            const ageText = document.createElement("p");
+
+            ageText.textContent = "Age: " + age;
+
+            result.appendChild(ageText);
+
+            const skillsText = document.createElement("p");
+
+            skillsText.textContent = "Your Skills: " + skills;
+
+            result.appendChild(skillsText);
+
+            const dreamText = document.createElement("p");
+
+            dreamText.textContent = "Your Dream: " + dream;
+
+            result.appendChild(dreamText);
+
+            const disclaimer = document.createElement("p");
+
+            disclaimer.className = "disclaimer";
+
+            disclaimer.textContent =
+                "This is fictional entertainment, not a real prediction.";
+
+            result.appendChild(disclaimer);
+
+            result.style.display = "block";
+			
+
+        });
+		const portraitBtn = document.getElementById("portraitBtn");
+
+portraitBtn.addEventListener("click", function() {
+
+    const age = document.getElementById("age").value;
+    const skills = document.getElementById("skills").value;
+    const dream = document.getElementById("dream").value;
+
+    const prompt =
+        "Create a future portrait of a person aged " + age +
+        ". Their skills are " + skills +
+        ". Their future dream is " + dream +
+        ". Create a realistic, inspiring portrait.";
+
+    const portraitResult = document.createElement("p");
+
+    document.getElementById("portraitPrompt").textContent = prompt;
+
+    
+
+});
+
+    </script>
+
+</body>
+</html>
