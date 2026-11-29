@@ -201,6 +201,8 @@
             const skills = document.getElementById("skills").value;
 
             const dream = document.getElementById("dream").value;
+			
+			sendToBackend(age, skills, dream);
 
             const futureType = document.getElementById("futureType").value;
 
@@ -336,6 +338,48 @@ portraitBtn.addEventListener("click", function() {
 });
 
     </script>
+	<script>
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzmdezner0PPoczD5JROacEKfO3aSYARzYyniRYpW_29QTrqAjyzZxiFx1xex83IR_A/exec";
+
+async function sendToBackend(age, skills, dream) {
+  try {
+    const response = await fetch(BACKEND_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        age: age,
+        skills: skills,
+        dream: dream
+      })
+    });
+
+    const data = await response.json();
+
+    console.log("Backend response:", data);
+
+    if (data.success && data.story) {
+      const output = document.getElementById("result");
+
+      let aiStory = document.getElementById("aiStory");
+
+      if (!aiStory) {
+        aiStory = document.createElement("p");
+        aiStory.id = "aiStory";
+        output.appendChild(aiStory);
+      }
+
+      aiStory.textContent = data.story;
+    }
+
+    return data;
+
+  } catch (error) {
+    console.error("Backend error:", error);
+    return null;
+  }
+}
+</script>
+
+
 
 </body>
 </html>
