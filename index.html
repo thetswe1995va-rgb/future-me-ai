@@ -350,7 +350,13 @@ submitButton.textContent = "Generating...";
 
             const dream = document.getElementById("dream").value;
 			
-			await sendToBackend(age, skills, dream);
+			const backendData = await sendToBackend(age, skills, dream);
+
+if (!backendData || !backendData.success || !backendData.story) {
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+    return;
+}
 
             const futureType = document.getElementById("futureType").value;
 
@@ -504,6 +510,10 @@ portraitBtn.addEventListener("click", async function() {
 
   output.textContent = " Generating your portrait... Please wait.";
 output.classList.add("loading");
+output.textContent = "✨ Creating your future story...";
+output.classList.add("loading");
+
+await new Promise(resolve => setTimeout(resolve, 600));
 portraitBtn.disabled = true;
 portraitBtn.textContent = "Generating...";
 
@@ -567,8 +577,10 @@ if (!navigator.onLine) {
     output.textContent = "Internet connection lost. Please check your connection and try again.";
     return null;
 }
+output.style.display = "block";
 output.textContent = "✨ Creating your future story...";
 output.classList.add("loading");
+await new Promise(resolve => setTimeout(resolve, 800));
   try {
     const response = await fetch(BACKEND_URL, {
       method: "POST",
