@@ -518,20 +518,34 @@ portraitBtn.disabled = true;
 portraitBtn.textContent = "Generating...";
 
   try {
-    const response = await fetch(BACKEND_URL, {
-      method: "POST",
-      body: JSON.stringify({
-        action: "portrait",
-        prompt: prompt
-      })
-    });
+    const photoFile = document.getElementById("photoUpload").files[0];
+
+let imageData = null;
+
+if (photoFile) {
+  imageData = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Could not read photo."));
+    reader.readAsDataURL(photoFile);
+  });
+}
+
+const response = await fetch(BACKEND_URL, {
+  method: "POST",
+  body: JSON.stringify({
+    action: "portrait",
+    prompt: prompt,
+    image: imageData
+  })
+});
 
     const data = await response.json();
 
     if (!data.success || !data.image) {
       throw new Error(data.message || "Image generation failed.");
     }
-
+photoPreview.style.display = "none";
     output.textContent = "Your Future Portrait";
 	output.classList.remove("loading");
 	
