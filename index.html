@@ -319,6 +319,9 @@ button:hover {
 		<h3>Upload Your Photo</h3>
 
 <input type="file" id="photoUpload" accept="image/*">
+<button type="button" id="changePhotoBtn" style="display:none;">
+    Change Photo
+</button>
 
 <br><br>
 
@@ -491,6 +494,8 @@ if (file.size > 5 * 1024 * 1024) {
 }
     photoPreview.src = URL.createObjectURL(file);
     photoPreview.style.display = "block";
+	document.getElementById("photoUpload").style.display = "inline-block";
+document.getElementById("changePhotoBtn").style.display = "none";
   }
 });
 		const portraitBtn = document.getElementById("portraitBtn");
@@ -546,6 +551,8 @@ const response = await fetch(BACKEND_URL, {
       throw new Error(data.message || "Image generation failed.");
     }
 photoPreview.style.display = "none";
+document.getElementById("photoUpload").style.display = "none";
+document.getElementById("changePhotoBtn").style.display = "inline-block";
     output.textContent = "Your Future Portrait";
 	output.classList.remove("loading");
 	
@@ -579,6 +586,9 @@ portraitImage.after(downloadBtn);
 portraitBtn.textContent = "Generate My Future Portrait";
     console.error("Portrait error:", error);
   }
+});
+document.getElementById("changePhotoBtn").addEventListener("click", function() {
+    document.getElementById("photoUpload").click();
 });
     </script>
 	<script>
