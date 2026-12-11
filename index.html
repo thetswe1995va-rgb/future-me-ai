@@ -357,6 +357,33 @@ button:hover {
         padding: 12px 6px;
     }
 }
+.quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 15px 0 22px;
+}
+
+.quick-nav a {
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 13px;
+    backdrop-filter: blur(12px);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.quick-nav a:active {
+    background: rgba(139,92,246,0.35);
+}
+		
 </style>
 </head>
 
@@ -378,7 +405,11 @@ button:hover {
         <p>
             Your future is a story waiting to be created.
         </p>
-
+<div class="quick-nav">
+    <a href="#futureForm">✨ Future Story</a>
+    <a href="#personalStoryCard">🔮 Personal Future</a>
+    <a href="#portrait">🎨 Portrait</a>
+</div>
         <form id="futureForm">
 <div class="label">Choose Story Language</div>
 <select id="personalLanguage">
