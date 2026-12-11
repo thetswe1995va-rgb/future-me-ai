@@ -358,24 +358,24 @@ button:hover {
     }
 }
 .quick-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
     margin: 15px 0 22px;
 }
 
 .quick-nav a {
+    text-align: center;
     text-decoration: none;
     color: #fff;
     background: rgba(255,255,255,0.09);
     border: 1px solid rgba(255,255,255,0.2);
-    padding: 10px 13px;
-    border-radius: 14px;
-    font-size: 13px;
+    padding: 11px 4px;
+    border-radius: 13px;
+    font-size: 11px;
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
-
 html {
     scroll-behavior: smooth;
 }
