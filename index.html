@@ -925,9 +925,8 @@ document.getElementById("personalStoryButton")
         
 
 if (data.success && data.story) {
-    result.style.display = "block";
-    result.style.whiteSpace = "pre-line";
-    result.textContent = data.story;
+    result.style.display = "none";
+    result.textContent = "";
 
     const story = data.story.trim();
     const sentences = story.match(/[^.!?။]+[.!?။]?/g) || [story];
