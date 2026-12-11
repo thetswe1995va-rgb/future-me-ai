@@ -921,9 +921,28 @@ document.getElementById("personalStoryButton")
 
         const data = await response.json();
 
-        if (data.success && data.story) {
-            result.textContent = data.story;
-        } else {
+        
+if (data.success && data.story) {
+    result.style.display = "none";
+
+    const card = document.getElementById("personalShareCard");
+
+    card.style.display = "block";
+
+    card.innerHTML = `
+        <div class="share-title">MY PERSONAL FUTURE</div>
+        <div class="share-heading">✨ My Future Story</div>
+        <div class="share-content"></div>
+        <div class="share-footer">
+            Created with Future Me AI
+        </div>
+    `;
+
+    card.querySelector(".share-content").textContent = data.story;
+}
+
+		
+		else {
             result.textContent = "Sorry, story could not be created.";
         }
 
