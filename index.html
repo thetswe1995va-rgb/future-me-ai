@@ -610,6 +610,7 @@ portraitBtn.textContent = "Generate My Future Portrait";
     const beforeTitle = document.createElement("h4");
     beforeTitle.textContent = "BEFORE — Original Photo";
     const beforeImage = document.createElement("img");
+	  beforeImage.id = "beforeImage";
     beforeImage.alt = "Original uploaded photo";
     beforeImage.src = photoPreview.src;
     beforeCard.append(beforeTitle, beforeImage);
