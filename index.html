@@ -321,7 +321,42 @@ button:hover {
     text-align: center;
     letter-spacing: 0.5px;
 }
+.personal-card-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
 
+.personal-card-actions button {
+    flex: 1;
+    padding: 13px 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(139,92,246,0.15);
+}
+
+.personal-card-actions button:hover {
+    background: rgba(139,92,246,0.3);
+    border-color: rgba(165,243,252,0.6);
+}
+
+@media (max-width: 480px) {
+    .personal-card-actions {
+        gap: 8px;
+    }
+
+    .personal-card-actions button {
+        font-size: 12px;
+        padding: 12px 6px;
+    }
+}
 </style>
 </head>
 
