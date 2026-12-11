@@ -266,6 +266,7 @@ button:hover {
 
 <body>
 
+
 <div class="hero-banner">
     <img src="future-me-ai-banner.jpg" alt="Future Me AI Robot">
 </div>
@@ -283,7 +284,11 @@ button:hover {
         </p>
 
         <form id="futureForm">
-
+<div class="label">Choose Story Language</div>
+<select id="personalLanguage">
+    <option value="en">English</option>
+    <option value="my">မြန်မာ</option>
+</select>
             <div class="label">Your Age</div>
 
             <input
@@ -348,6 +353,29 @@ button:hover {
             </button>
 
         </form>
+		
+		<div class="card" id="personalStoryCard">
+    <h2>✨ My Personal Future</h2>
+    <p>Discover a future story based on your real-life journey.</p>
+
+    <div class="label">Your Current Job</div>
+    <input type="text" id="currentJob" placeholder="What is your current job?">
+
+    <div class="label">Your Work Experience</div>
+    <textarea id="experience" rows="3" placeholder="Describe your work experience"></textarea>
+
+    <div class="label">Your Skills</div>
+    <textarea id="personalSkills" rows="3" placeholder="What skills do you have?"></textarea>
+
+    <div class="label">Your Future Dream</div>
+    <textarea id="personalDream" rows="3" placeholder="What is your biggest dream?"></textarea>
+
+    <button type="button" id="personalStoryButton">
+        Create My Personal Future
+    </button>
+
+    <div id="personalStoryResult" style="display:none;"></div>
+</div>
 
         <div id="result"></div>
 		<div id="portrait">
@@ -751,6 +779,8 @@ portraitBtn.textContent = "Generate My Future Portrait";
 document.getElementById("changePhotoBtn").addEventListener("click", function() {
     document.getElementById("photoUpload").click();
 });
+
+
     </script>
 	<script>
 const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzmdezner0PPoczD5JROacEKfO3aSYARzYyniRYpW_29QTrqAjyzZxiFx1xex83IR_A/exec";
@@ -806,6 +836,138 @@ await new Promise(resolve => setTimeout(resolve, 800));
     return null;
   }
 }
+
+
+document.getElementById("personalStoryButton")
+.addEventListener("click", async function() {
+
+    const button = this;
+    const result = document.getElementById("personalStoryResult");
+
+    const currentJob = document.getElementById("currentJob").value;
+    const experience = document.getElementById("experience").value;
+    const skills = document.getElementById("personalSkills").value;
+    const dream = document.getElementById("personalDream").value;
+
+    if (!currentJob || !experience || !skills || !dream) {
+        result.style.display = "block";
+        result.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating Your Story...";
+
+    result.style.display = "block";
+    result.style.whiteSpace = "pre-line";
+    result.textContent = "✨ Creating your personal future story...";
+
+    try {
+        const response = await fetch(BACKEND_URL, {
+            method: "POST",
+            body: JSON.stringify({
+                action: "personalStory",
+				language: document.getElementById("personalLanguage").value,
+                currentJob: currentJob,
+                experience: experience,
+                skills: skills,
+                dream: dream
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.success && data.story) {
+            result.textContent = data.story;
+        } else {
+            result.textContent = "Sorry, story could not be created.";
+        }
+
+    } catch (error) {
+        console.error(error);
+        result.textContent = "Connection error. Please try again.";
+    }
+
+    button.disabled = false;
+    button.textContent = "Create My Personal Future";
+});
+
+
+const languageSelector = document.getElementById("personalLanguage");
+
+function updateMainLanguage() {
+    const isMyanmar = languageSelector.value === "my";
+
+   const labels = document.querySelectorAll("#futureForm .label:not(:first-child)");
+    const skillsInput = document.getElementById("skills");
+    const dreamInput = document.getElementById("dream");
+    const ageInput = document.getElementById("age");
+    const futureType = document.getElementById("futureType");
+    const submitButton = document.querySelector('#futureForm button[type="submit"]');
+
+    labels[0].textContent = isMyanmar ? "သင့်အသက်" : "Your Age";
+    labels[1].textContent = isMyanmar ? "သင့်ကျွမ်းကျင်မှုများ" : "Your Skills";
+    labels[2].textContent = isMyanmar ? "သင့်အနာဂတ်အိပ်မက်" : "Your Future Dream";
+    labels[3].textContent = isMyanmar ? "သင့်အနာဂတ်ကို ရွေးချယ်ပါ" : "Choose Your Future";
+
+    ageInput.placeholder = isMyanmar ? "အသက်ထည့်ပါ" : "Enter your age";
+    skillsInput.placeholder = isMyanmar ? "သင့်ကျွမ်းကျင်မှုနှင့် အတွေ့အကြုံများ" : "Your skills and experience";
+    dreamInput.placeholder = isMyanmar ? "အနာဂတ်မှာ ဘာဖြစ်ချင်ပါသလဲ?" : "What do you want to become?";
+
+    const options = isMyanmar
+        ? ["အံ့ဩစရာ အနာဂတ်", "အောင်မြင်သော အနာဂတ်", "အေးချမ်းသော အနာဂတ်", "ရယ်စရာ အနာဂတ်", "မထင်မှတ်ထားသော အနာဂတ်", "ဟာသနှောသော အနာဂတ်"]
+        : ["Surprise Me", "Successful Future", "Peaceful Future", "Funny Chaos Future", "Unexpected Future", "Hard Luck Comedy"];
+
+    Array.from(futureType.options).forEach((option, index) => {
+        option.textContent = options[index];
+    });
+
+    submitButton.textContent = isMyanmar ? "ကျွန်ုပ်၏ အနာဂတ်ကို ဖန်တီးမည်" : "Discover My Future";
+	
+	
+    const personalCard = document.getElementById("personalStoryCard");
+  const personalLabels = personalCard.querySelectorAll(".label");
+    const personalButton = document.getElementById("personalStoryButton");
+
+    personalCard.querySelector("h2").textContent =
+        isMyanmar ? "✨ ကျွန်ုပ်၏ ကိုယ်ပိုင်အနာဂတ်" : "✨ My Personal Future";
+
+    personalCard.querySelector("p").textContent =
+        isMyanmar
+        ? "သင့်ဘဝအတွေ့အကြုံအပေါ် အခြေခံပြီး အနာဂတ်ဇာတ်လမ်း ဖန်တီးပါ။"
+        : "Discover a future story based on your real-life journey.";
+
+   personalLabels[0].textContent =
+    isMyanmar ? "လက်ရှိအလုပ်အကိုင်" : "Your Current Job";
+
+personalLabels[1].textContent =
+    isMyanmar ? "လုပ်ငန်းအတွေ့အကြုံ" : "Your Work Experience";
+
+personalLabels[2].textContent =
+    isMyanmar ? "သင့်ကျွမ်းကျင်မှုများ" : "Your Skills";
+
+personalLabels[3].textContent =
+    isMyanmar ? "သင့်အနာဂတ်အိပ်မက်" : "Your Future Dream";
+
+    document.getElementById("currentJob").placeholder =
+        isMyanmar ? "လက်ရှိ ဘာအလုပ်လုပ်ပါသလဲ?" : "What is your current job?";
+
+    document.getElementById("experience").placeholder =
+        isMyanmar ? "သင့်လုပ်ငန်းအတွေ့အကြုံကို ရေးပါ" : "Describe your work experience";
+
+    document.getElementById("personalSkills").placeholder =
+        isMyanmar ? "သင့်မှာ ဘယ်လိုကျွမ်းကျင်မှုတွေ ရှိပါသလဲ?" : "What skills do you have?";
+
+    document.getElementById("personalDream").placeholder =
+        isMyanmar ? "သင့်ရဲ့ အကြီးမားဆုံး အိပ်မက်က ဘာလဲ?" : "What is your biggest dream?";
+
+    personalButton.textContent =
+        isMyanmar ? "ကျွန်ုပ်၏ ကိုယ်ပိုင်အနာဂတ်ကို ဖန်တီးမည်" : "Create My Personal Future";
+
+}
+
+languageSelector.addEventListener("change", updateMainLanguage);
+
 </script>
 
 
