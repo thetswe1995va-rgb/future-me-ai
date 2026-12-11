@@ -963,7 +963,25 @@ if (data.success && data.story) {
         </div>
     `;
 
-    card.querySelector(".share-content").textContent = preview;
+   card.querySelector(".share-content").textContent = preview;
+
+const fullStory = document.createElement("div");
+fullStory.className = "share-full";
+fullStory.style.display = "none";
+fullStory.textContent = story;
+
+const readMore = document.createElement("button");
+readMore.type = "button";
+readMore.textContent = "Read Full Story";
+
+readMore.onclick = function () {
+    const isHidden = fullStory.style.display === "none";
+
+    fullStory.style.display = isHidden ? "block" : "none";
+    readMore.textContent = isHidden ? "Show Less" : "Read Full Story";
+};
+
+card.querySelector(".share-content").after(fullStory, readMore);
 }
 
 		
