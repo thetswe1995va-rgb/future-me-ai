@@ -1045,6 +1045,45 @@ card.appendChild(cardActions);
         console.error(error);
     }
 };
+	document.getElementById("sharePersonalCard").onclick = async function () {
+    const card = document.getElementById("personalShareCard");
+
+    try {
+        const canvas = await html2canvas(card, {
+            backgroundColor: null,
+            scale: 2
+        });
+
+        const blob = await new Promise(resolve =>
+            canvas.toBlob(resolve, "image/png")
+        );
+
+        const file = new File(
+            [blob],
+            "My-Personal-Future.png",
+            { type: "image/png" }
+        );
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+                files: [file],
+                title: "My Personal Future",
+                text: "Created with Future Me AI"
+            });
+        } else {
+            const link = document.createElement("a");
+            link.href = canvas.toDataURL("image/png");
+            link.download = "My-Personal-Future.png";
+            link.click();
+
+            alert("Card saved! You can now share the image.");
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to share card. Please try again.");
+    }
+};
 	
 }
 
