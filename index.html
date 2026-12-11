@@ -1026,6 +1026,25 @@ cardActions.innerHTML = `
 `;
 
 card.appendChild(cardActions);
+	document.getElementById("savePersonalCard").onclick = async function () {
+    const card = document.getElementById("personalShareCard");
+
+    try {
+        const canvas = await html2canvas(card, {
+            backgroundColor: null,
+            scale: 2
+        });
+
+        const link = document.createElement("a");
+        link.download = "My-Personal-Future.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+
+    } catch (error) {
+        alert("Unable to save card. Please try again.");
+        console.error(error);
+    }
+};
 	
 }
 
