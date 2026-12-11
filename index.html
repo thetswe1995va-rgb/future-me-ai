@@ -982,6 +982,15 @@ readMore.onclick = function () {
 };
 
 card.querySelector(".share-content").after(fullStory, readMore);
+	const cardActions = document.createElement("div");
+cardActions.className = "personal-card-actions";
+
+cardActions.innerHTML = `
+    <button type="button" id="savePersonalCard">⬇ Save Card</button>
+    <button type="button" id="sharePersonalCard">↗ Share Card</button>
+`;
+
+card.appendChild(cardActions);
 }
 
 		
