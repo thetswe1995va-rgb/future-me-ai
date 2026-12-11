@@ -922,23 +922,30 @@ document.getElementById("personalStoryButton")
         const data = await response.json();
 
         
+
 if (data.success && data.story) {
-    result.style.display = "none";
+    result.style.display = "block";
+    result.style.whiteSpace = "pre-line";
+    result.textContent = data.story;
+
+    const story = data.story.trim();
+    const sentences = story.match(/[^.!?။]+[.!?။]?/g) || [story];
+    const preview = sentences.slice(0, 3).join("").trim();
 
     const card = document.getElementById("personalShareCard");
-
     card.style.display = "block";
 
     card.innerHTML = `
         <div class="share-title">MY PERSONAL FUTURE</div>
-        <div class="share-heading">✨ My Future Story</div>
+        <div class="share-heading">✨ My Future in 5 Years</div>
         <div class="share-content"></div>
         <div class="share-footer">
+            Your future begins with today's steps.<br>
             Created with Future Me AI
         </div>
     `;
 
-    card.querySelector(".share-content").textContent = data.story;
+    card.querySelector(".share-content").textContent = preview;
 }
 
 		
