@@ -575,7 +575,8 @@ result.classList.remove("loading");
 
             result.appendChild(disclaimer);
 
-            result.style.display = "none";
+          result.innerHTML = "";
+result.style.display = "none";
 			submitButton.disabled = false;
 submitButton.textContent = originalButtonText;
 			
