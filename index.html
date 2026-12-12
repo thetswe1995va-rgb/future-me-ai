@@ -645,26 +645,37 @@ html, body {
     margin: 25px auto;
 }
 
+
 .message-card {
     position: relative;
-    padding: 24px 20px;
-    border-radius: 24px;
+    max-width: 420px;
+    margin: 10px auto;
+    padding: 28px 22px;
+    border-radius: 26px;
+
     background:
         radial-gradient(
-            circle at top right,
-            rgba(124, 58, 237, 0.22),
-            transparent 50%
+            circle at 50% 0%,
+            rgba(124, 58, 237, 0.25),
+            transparent 55%
         ),
         linear-gradient(
-            145deg,
-            #171b3b,
-            #080d20
+            155deg,
+            #111936 0%,
+            #080d20 65%,
+            #17102f 100%
         );
-    border: 1px solid rgba(167, 139, 250, 0.65);
+
+    border: 1.5px solid rgba(167, 139, 250, 0.8);
+
+    border-top: 3px solid #a78bfa;
+
     box-shadow:
-        0 15px 40px rgba(0, 0, 0, 0.45),
-        0 0 25px rgba(124, 58, 237, 0.2);
+        0 20px 45px rgba(0, 0, 0, 0.55),
+        0 0 30px rgba(124, 58, 237, 0.25),
+        inset 0 1px 15px rgba(167, 139, 250, 0.12);
 }
+
 
 .message-card-header {
     text-align: center;
