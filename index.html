@@ -669,120 +669,45 @@ form.addEventListener("submit", async function(event) {
     }
 
 
-            const futureType = document.getElementById("futureType").value;
+           
+    const result = document.getElementById("result");
 
-            const stories = {
+    result.replaceChildren();
+    result.classList.remove("loading");
+    result.style.display = "block";
 
-                successful: [
-                    "You started a small online business. Slowly, it grew into a successful company.",
-                    "Your skills helped you build a better career and a comfortable life.",
-                    "You became a successful creator and inspired many people."
-                ],
+    const title = document.createElement("h2");
+    title.textContent = "Your Future Story";
+    result.appendChild(title);
 
-                peaceful: [
-                    "You live in a quiet green place, drinking coffee and enjoying the peaceful morning.",
-                    "You have a simple home, a happy family, and enough time to enjoy life.",
-                    "You spend your days reading books and enjoying the cool weather."
-                ],
+    const storyText = document.createElement("p");
+    storyText.textContent = backendData.story;
+    storyText.style.whiteSpace = "pre-line";
+    result.appendChild(storyText);
 
-                funny: [
-                    "You became a famous AI creator, but your cat became the real boss.",
-                    "You opened an office, but everyone came to your office just to use your free Wi-Fi.",
-                    "You became rich in ideas, but you still cannot find your phone."
-                ],
+    const jobText = document.createElement("p");
+    jobText.textContent = "Current Occupation: " + currentJob;
+    result.appendChild(jobText);
 
-                unexpected: [
-                    "You started learning something new and discovered a talent you never knew you had.",
-                    "A small hobby unexpectedly became an important part of your life.",
-                    "You moved in a new direction and found happiness somewhere unexpected."
-                ],
+    const skillsText = document.createElement("p");
+    skillsText.textContent = "Your Skills: " + skills;
+    result.appendChild(skillsText);
 
-                comedy: [
-                    "Your business was so small that you were the CEO, accountant, cleaner, and delivery person.",
-                    "You became a famous entrepreneur, but your office was just a table beside your bed.",
-                    "You worked hard all day, then realized your biggest customer was yourself."
-                ]
+    const experienceText = document.createElement("p");
+    experienceText.textContent = "Years of Experience: " + experience;
+    result.appendChild(experienceText);
 
-            };
+    const disclaimer = document.createElement("p");
+    disclaimer.className = "disclaimer";
+    disclaimer.textContent =
+        "This is an AI-generated possible future scenario, not a guaranteed prediction.";
+    result.appendChild(disclaimer);
 
-            let selectedType = futureType;
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
 
-            if (selectedType === "random") {
+});
 
-                const types = [
-                    "successful",
-                    "peaceful",
-                    "funny",
-                    "unexpected",
-                    "comedy"
-                ];
-
-                selectedType =
-                    types[Math.floor(Math.random() * types.length)];
-
-            }
-
-            const storyList = stories[selectedType];
-
-            const story =
-                storyList[Math.floor(Math.random() * storyList.length)];
-
-            const result = 
-			 document.getElementById("result")
-
-;
-result.classList.remove("loading");
-            result.replaceChildren();
-
-            const title = document.createElement("h2");
-
-            title.textContent = "Your Future Story";
-
-            result.appendChild(title);
-
-            const storyText = document.createElement("p");
-
-            storyText.textContent =
-    story + " Your dream is to become " + dream +
-    ". With your skills in " + skills +
-    ", you can take small steps toward that future.";
-
-            result.appendChild(storyText);
-
-            const ageText = document.createElement("p");
-
-            ageText.textContent = "Age: " + age;
-
-            result.appendChild(ageText);
-
-            const skillsText = document.createElement("p");
-
-            skillsText.textContent = "Your Skills: " + skills;
-
-            result.appendChild(skillsText);
-
-            const dreamText = document.createElement("p");
-
-            dreamText.textContent = "Your Dream: " + dream;
-
-            result.appendChild(dreamText);
-
-            const disclaimer = document.createElement("p");
-
-            disclaimer.className = "disclaimer";
-
-            disclaimer.textContent =
-                "This is fictional entertainment, not a real prediction.";
-
-            result.appendChild(disclaimer);
-
-          result.innerHTML = "";
-result.style.display = "none";
-			submitButton.disabled = false;
-submitButton.textContent = originalButtonText;
-			
-
-        });
 		const photoUpload = document.getElementById("photoUpload");
 const photoPreview = document.getElementById("photoPreview");
 
