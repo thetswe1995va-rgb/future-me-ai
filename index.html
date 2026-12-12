@@ -733,22 +733,50 @@ futureLabel.className = "future-card-label";
 futureLabel.textContent = "✦ 5 YEARS FROM NOW ✦";
 result.appendChild(futureLabel);
 
-    const storyText = document.createElement("p");
-    storyText.textContent = backendData.story;
-    storyText.style.whiteSpace = "pre-line";
-    result.appendChild(storyText);
+    // Short story preview
+const sentences = backendData.story.match(/[^.!?။]+[.!?။]?/g) || [backendData.story];
+const preview = sentences.slice(0, 2).join("").trim();
 
-    const jobText = document.createElement("p");
-    jobText.textContent = "Current Occupation: " + currentJob;
-    result.appendChild(jobText);
+const storyPreview = document.createElement("p");
+storyPreview.textContent = preview;
+storyPreview.style.whiteSpace = "pre-line";
+result.appendChild(storyPreview);
 
-    const skillsText = document.createElement("p");
-    skillsText.textContent = "Your Skills: " + skills;
-    result.appendChild(skillsText);
+// Full story section
+const fullStory = document.createElement("div");
+fullStory.style.display = "none";
 
-    const experienceText = document.createElement("p");
-    experienceText.textContent = "Years of Experience: " + experience;
-    result.appendChild(experienceText);
+const fullText = document.createElement("p");
+fullText.textContent = backendData.story;
+fullText.style.whiteSpace = "pre-line";
+fullStory.appendChild(fullText);
+
+const details = document.createElement("p");
+details.textContent =
+    "Current Occupation: " + currentJob +
+    "\nYour Skills: " + skills +
+    "\nYears of Experience: " + experience;
+fullStory.appendChild(details);
+
+result.appendChild(fullStory);
+
+// Read Full Story button
+const readButton = document.createElement("button");
+readButton.textContent = "Read Full Story ↓";
+readButton.type = "button";
+
+readButton.addEventListener("click", function() {
+    const isHidden = fullStory.style.display === "none";
+
+    fullStory.style.display = isHidden ? "block" : "none";
+    storyPreview.style.display = isHidden ? "none" : "block";
+
+    readButton.textContent = isHidden
+        ? "Show Less ↑"
+        : "Read Full Story ↓";
+});
+
+result.appendChild(readButton);
 
     const disclaimer = document.createElement("p");
     disclaimer.className = "disclaimer";
