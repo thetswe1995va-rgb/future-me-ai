@@ -874,6 +874,7 @@ form.addEventListener("submit", async function(event) {
     if (!backendData || !backendData.success || !backendData.story) {
         submitButton.disabled = false;
         submitButton.textContent = originalButtonText;
+		
         return;
     }
 
@@ -994,6 +995,7 @@ result.appendChild(messageCard);
 
 submitButton.disabled = false;
 submitButton.textContent = originalButtonText;
+	});
 		const photoUpload = document.getElementById("photoUpload");
 const photoPreview = document.getElementById("photoPreview");
 
