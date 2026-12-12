@@ -708,7 +708,16 @@ html, body {
     padding-top: 14px;
     border-top: 1px solid rgba(167, 139, 250, 0.2);
 }
-
+.future-signature {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(167, 139, 250, 0.25);
+    text-align: center;
+    color: #a78bfa;
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
 </style>
 </head>
 
@@ -940,6 +949,12 @@ messageCard.appendChild(readButton);
     disclaimer.textContent =
         "This is an AI-generated possible future scenario, not a guaranteed prediction.";
    messageCard.appendChild(disclaimer);
+	// FUTURE SIGNATURE
+const signature = document.createElement("div");
+signature.className = "future-signature";
+signature.textContent = "✦ YOUR FUTURE IS STILL BEING WRITTEN ✦";
+
+messageCard.appendChild(signature);
 	result.appendChild(messageCard);
 
     submitButton.disabled = false;
