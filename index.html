@@ -809,11 +809,11 @@ messageCard.appendChild(cardHeader);
     const title = document.createElement("h2");
    title.textContent = "A MESSAGE FROM YOUR FUTURE";
 title.className = "future-card-title";
-    result.appendChild(title);
+   messageCard.appendChild(title);
 	const futureLabel = document.createElement("div");
 futureLabel.className = "future-card-label";
 futureLabel.textContent = "✦ 5 YEARS FROM NOW ✦";
-result.appendChild(futureLabel);
+messageCard.appendChild(futureLabel);
 
     // Short story preview
 const sentences = backendData.story.match(/[^.!?။]+[.!?။]?/g) || [backendData.story];
