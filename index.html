@@ -968,15 +968,32 @@ downloadButton.textContent = "⬇ Download Future Card";
 
 downloadButton.onclick = async function() {
     try {
-       const canvas = await html2canvas(messageCard, {
-    backgroundColor: null,
-    scale: 2,
-    onclone: function(clonedDoc) {
-        clonedDoc.querySelectorAll(".message-card button").forEach(button => {
-            button.style.display = "none";
+        const canvas = await html2canvas(messageCard, {
+            backgroundColor: null,
+            scale: 2,
+            onclone: function(clonedDoc) {
+                clonedDoc.querySelectorAll(".message-card button").forEach(button => {
+                    button.style.display = "none";
+                });
+            }
         });
+
+        const link = document.createElement("a");
+        link.download = "My-Future-Message.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+
+    } catch (error) {
+        alert("Unable to download card. Please try again.");
+        console.error(error);
     }
-});
+};
+
+messageCard.appendChild(downloadButton);
+result.appendChild(messageCard);
+
+submitButton.disabled = false;
+submitButton.textContent = originalButtonText;
 		const photoUpload = document.getElementById("photoUpload");
 const photoPreview = document.getElementById("photoPreview");
 
