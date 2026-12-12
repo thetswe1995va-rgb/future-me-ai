@@ -797,6 +797,15 @@ form.addEventListener("submit", async function(event) {
 // PREMIUM MESSAGE CARD CONTAINER
 const messageCard = document.createElement("div");
 messageCard.className = "message-card";
+	// CARD HEADER
+const cardHeader = document.createElement("div");
+cardHeader.className = "message-card-header";
+
+const cardBadge = document.createElement("span");
+cardBadge.textContent = "✦ FUTURE MESSAGE ✦";
+cardHeader.appendChild(cardBadge);
+
+messageCard.appendChild(cardHeader);
     const title = document.createElement("h2");
    title.textContent = "A MESSAGE FROM YOUR FUTURE";
 title.className = "future-card-title";
