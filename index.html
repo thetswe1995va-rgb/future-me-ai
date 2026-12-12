@@ -124,24 +124,55 @@ button:hover {
             0 0 40px rgba(99, 102, 241, 0.4);
 }
 
+
+/* PREMIUM FUTURE CARD */
+
 #result {
-    margin-top: 25px;
-    padding: 22px;
-    background: #0f172a;
-    border: 1px solid #475569;
-    border-radius: 16px;
+    position: relative;
+    margin-top: 30px;
+    padding: 28px 24px;
+    background:
+        radial-gradient(circle at top right, rgba(124, 58, 237, 0.20), transparent 45%),
+        linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(8, 15, 35, 0.98));
+    border: 1px solid rgba(167, 139, 250, 0.55);
+    border-radius: 22px;
     display: none;
     text-align: left;
+    box-shadow:
+        0 0 30px rgba(124, 58, 237, 0.16),
+        inset 0 0 25px rgba(59, 130, 246, 0.05);
+    overflow: hidden;
 }
 
 #result h2 {
-    color: #c4b5fd;
+    color: #e9d5ff;
+    text-align: center;
+    font-size: 25px;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+    text-shadow: 0 0 16px rgba(168, 85, 247, 0.5);
+}
+
+#result p {
+    color: #e2e8f0;
+    font-size: 15px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+#result .disclaimer {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(167, 139, 250, 0.25);
+    color: #a5b4fc;
+    font-size: 12px;
     text-align: center;
 }
 
 #portraitPrompt {
     overflow-wrap: anywhere;
 }
+
 
 #photoPreview,
 #generatedPortrait {
