@@ -99,12 +99,17 @@ select {
     transition: 0.25s;
 }
 
+
 input:focus,
 textarea:focus,
 select:focus {
     border-color: #a78bfa;
-    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+    background: rgba(30, 41, 59, 0.95);
+    box-shadow:
+        0 0 0 3px rgba(167, 139, 250, 0.18),
+        0 0 20px rgba(139, 92, 246, 0.25);
 }
+
 
 textarea {
     resize: vertical;
