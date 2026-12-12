@@ -961,6 +961,30 @@ signature.className = "future-signature";
 signature.textContent = "✦ YOUR FUTURE IS STILL BEING WRITTEN ✦";
 
 messageCard.appendChild(signature);
+	const downloadButton = document.createElement("button");
+
+downloadButton.type = "button";
+downloadButton.textContent = "⬇ Download Future Card";
+
+downloadButton.onclick = async function() {
+    try {
+        const canvas = await html2canvas(messageCard, {
+            backgroundColor: null,
+            scale: 2
+        });
+
+        const link = document.createElement("a");
+        link.download = "My-Future-Message.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+
+    } catch (error) {
+        alert("Unable to download card. Please try again.");
+        console.error(error);
+    }
+};
+
+messageCard.appendChild(downloadButton);
 	result.appendChild(messageCard);
 
     submitButton.disabled = false;
