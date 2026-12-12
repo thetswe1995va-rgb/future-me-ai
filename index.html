@@ -794,7 +794,9 @@ form.addEventListener("submit", async function(event) {
     result.replaceChildren();
     result.classList.remove("loading");
     result.style.display = "block";
-
+// PREMIUM MESSAGE CARD CONTAINER
+const messageCard = document.createElement("div");
+messageCard.className = "message-card";
     const title = document.createElement("h2");
    title.textContent = "A MESSAGE FROM YOUR FUTURE";
 title.className = "future-card-title";
