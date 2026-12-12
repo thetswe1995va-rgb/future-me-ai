@@ -708,7 +708,8 @@ form.addEventListener("submit", async function(event) {
     result.style.display = "block";
 
     const title = document.createElement("h2");
-    title.textContent = "Your Future Story";
+   title.textContent = "A MESSAGE FROM YOUR FUTURE";
+title.className = "future-card-title";
     result.appendChild(title);
 
     const storyText = document.createElement("p");
