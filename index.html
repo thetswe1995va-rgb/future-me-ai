@@ -725,6 +725,10 @@ form.addEventListener("submit", async function(event) {
    title.textContent = "A MESSAGE FROM YOUR FUTURE";
 title.className = "future-card-title";
     result.appendChild(title);
+	const futureLabel = document.createElement("div");
+futureLabel.className = "future-card-label";
+futureLabel.textContent = "✦ 5 YEARS FROM NOW ✦";
+result.appendChild(futureLabel);
 
     const storyText = document.createElement("p");
     storyText.textContent = backendData.story;
