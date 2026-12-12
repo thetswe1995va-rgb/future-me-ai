@@ -1023,57 +1023,62 @@ document.getElementById("changePhotoBtn").addEventListener("click", function() {
 	<script>
 const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzmdezner0PPoczD5JROacEKfO3aSYARzYyniRYpW_29QTrqAjyzZxiFx1xex83IR_A/exec";
 
-async function sendToBackend(age, skills, dream) {
-const output = document.getElementById("result");
-if (!navigator.onLine) {
-    output.classList.remove("loading");
-    output.textContent = "Internet connection lost. Please check your connection and try again.";
-    return null;
-}
-output.style.display = "block";
-output.textContent = "✨ Creating your future story...";
-output.classList.add("loading");
-await new Promise(resolve => setTimeout(resolve, 800));
-  try {
-    const response = await fetch(BACKEND_URL, {
-      method: "POST",
-      body: JSON.stringify({
-        age: age,
-        skills: skills,
-        dream: dream
-      })
-    });
 
-    const data = await response.json();
+async function sendToBackend(currentJob, skills, experience, additionalInfo, language) {
+    const output = document.getElementById("result");
 
-    console.log("Backend response:", data);
-
-    if (data.success && data.story) {
-
-      let aiStory = document.getElementById("aiStory");
-
-      if (!aiStory) {
-        aiStory = document.createElement("p");
-        aiStory.id = "aiStory";
-        output.appendChild(aiStory);
-      }
-
-      aiStory.textContent = data.story;
-	  output.classList.remove("loading");
+    if (!navigator.onLine) {
+        output.classList.remove("loading");
+        output.textContent = "Internet connection lost. Please check your connection and try again.";
+        return null;
     }
 
-    return data;
+    output.style.display = "block";
+    output.textContent = "✨ Creating your future story...";
+    output.classList.add("loading");
 
-  } catch (error) {
-    console.error("Backend error:", error);
-	if (!navigator.onLine) {
-    output.textContent = "Internet connection lost. Please check your connection and try again.";
+    await new Promise(resolve => setTimeout(resolve, 800));
+
+    try {
+        const response = await fetch(BACKEND_URL, {
+            method: "POST",
+            body: JSON.stringify({
+                action: "personalStory",
+                currentJob: currentJob,
+                skills: skills,
+                experience: experience,
+                additionalInfo: additionalInfo,
+                language: language
+            })
+        });
+
+        const data = await response.json();
+
+        console.log("Backend response:", data);
+
+        if (data.success && data.story) {
+            let aiStory = document.getElementById("aiStory");
+
+            if (!aiStory) {
+                aiStory = document.createElement("p");
+                aiStory.id = "aiStory";
+                output.appendChild(aiStory);
+            }
+
+            aiStory.textContent = data.story;
+        }
+
+        output.classList.remove("loading");
+        return data;
+
+    } catch (error) {
+        console.error("Backend error:", error);
+        output.classList.remove("loading");
+        output.textContent = "Sorry, something went wrong. Please try again.";
+        return null;
+    }
 }
-    output.classList.remove("loading");
-    output.textContent = "Sorry, something went wrong. Please try again.";
-    return null;
-  }
-}
+
 
 
 document.getElementById("personalStoryButton")
