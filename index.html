@@ -885,16 +885,27 @@ html, body {
 }
 
 
+
 .message-card-header span {
     display: inline-block;
-    padding: 7px 16px;
+    padding: 8px 18px;
     border-radius: 30px;
-    background: rgba(124, 58, 237, 0.18);
-    border: 1px solid rgba(167, 139, 250, 0.4);
-    color: #c4b5fd;
+    background: linear-gradient(
+        110deg,
+        rgba(124, 58, 237, 0.25),
+        rgba(37, 99, 235, 0.20)
+    );
+    border: 1px solid rgba(196, 181, 253, 0.5);
+    color: #e9d5ff;
     font-size: 10px;
-    letter-spacing: 2px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    box-shadow:
+        0 0 12px rgba(139, 92, 246, 0.18),
+        inset 0 0 10px rgba(167, 139, 250, 0.08);
+    text-shadow: 0 0 10px rgba(196, 181, 253, 0.4);
 }
+
 
 .message-card .future-card-title {
     font-size: 19px;
