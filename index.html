@@ -822,7 +822,7 @@ const preview = sentences.slice(0, 2).join("").trim();
 const storyPreview = document.createElement("p");
 storyPreview.textContent = preview;
 storyPreview.style.whiteSpace = "pre-line";
-result.appendChild(storyPreview);
+messageCard.appendChild(storyPreview);
 
 // Full story section
 const fullStory = document.createElement("div");
@@ -840,7 +840,7 @@ details.textContent =
     "\nYears of Experience: " + experience;
 fullStory.appendChild(details);
 
-result.appendChild(fullStory);
+messageCard.appendChild(fullStory);
 
 // Read Full Story button
 const readButton = document.createElement("button");
@@ -858,13 +858,14 @@ readButton.addEventListener("click", function() {
         : "Read Full Story ↓";
 });
 
-result.appendChild(readButton);
+messageCard.appendChild(readButton);
 
     const disclaimer = document.createElement("p");
     disclaimer.className = "disclaimer";
     disclaimer.textContent =
         "This is an AI-generated possible future scenario, not a guaranteed prediction.";
-    result.appendChild(disclaimer);
+   messageCard.appendChild(disclaimer);
+	result.appendChild(messageCard);
 
     submitButton.disabled = false;
     submitButton.textContent = originalButtonText;
