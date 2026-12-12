@@ -639,27 +639,35 @@ html, body {
 
         const form = document.getElementById("futureForm");
 
-        form.addEventListener("submit", async function(event) {
- event.preventDefault();
- 
- const submitButton = form.querySelector('button[type="submit"]');
-const originalButtonText = submitButton.textContent;
-submitButton.disabled = true;
-submitButton.textContent = "Generating...";
+      
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-            const age = document.getElementById("age").value;
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = "Generating...";
 
-            const skills = document.getElementById("skills").value;
+    const currentJob = document.getElementById("currentJob").value;
+    const skills = document.getElementById("skills").value;
+    const experience = document.getElementById("experience").value;
+    const additionalInfo = document.getElementById("additionalInfo").value;
+    const language = document.getElementById("personalLanguage").value;
 
-            const dream = document.getElementById("dream").value;
-			
-			const backendData = await sendToBackend(age, skills, dream);
+    const backendData = await sendToBackend(
+        currentJob,
+        skills,
+        experience,
+        additionalInfo,
+        language
+    );
 
-if (!backendData || !backendData.success || !backendData.story) {
-    submitButton.disabled = false;
-    submitButton.textContent = originalButtonText;
-    return;
-}
+    if (!backendData || !backendData.success || !backendData.story) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+        return;
+    }
+
 
             const futureType = document.getElementById("futureType").value;
 
