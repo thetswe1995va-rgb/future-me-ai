@@ -541,76 +541,54 @@ html, body {
     <a href="#personalStoryCard">🔮 Personal Future</a>
     <a href="#portrait">🎨 Portrait</a>
 </div>
-        <form id="futureForm">
-<div class="label">Choose Story Language</div>
-<select id="personalLanguage">
-    <option value="en">English</option>
-    <option value="my">မြန်မာ</option>
-</select>
-            <div class="label">Your Age</div>
+     
+<form id="futureForm">
 
-            <input
-                type="number"
-                id="age"
-                placeholder="Enter your age"
-                min="1"
-                max="120"
-                required
-            >
+    <div class="label">Choose Story Language</div>
+    <select id="personalLanguage">
+        <option value="en">English</option>
+        <option value="my">မြန်မာ</option>
+    </select>
 
-            <div class="label">Your Skills</div>
+    <div class="label">Your Current Occupation</div>
+    <input
+        type="text"
+        id="currentJob"
+        placeholder="e.g. Engineer, Teacher, Business Owner"
+        required
+    >
 
-            <textarea
-                id="skills"
-                placeholder="Your skills and experience"
-                rows="3"
-                required
-            ></textarea>
+    <div class="label">Your Skills & Experience</div>
+    <textarea
+        id="skills"
+        placeholder="Describe your skills and what you can do..."
+        rows="3"
+        required
+    ></textarea>
 
-            <div class="label">Your Future Dream</div>
+    <div class="label">Years of Experience</div>
+    <input
+        type="number"
+        id="experience"
+        placeholder="e.g. 5"
+        min="0"
+        max="60"
+        required
+    >
 
-            <textarea
-                id="dream"
-                placeholder="What do you want to become?"
-                rows="3"
-                required
-            ></textarea>
+    <div class="label">Additional Information (Optional)</div>
+    <textarea
+        id="additionalInfo"
+        placeholder="Anything else about your current situation..."
+        rows="2"
+    ></textarea>
 
-            <div class="label">Choose Your Future</div>
+    <button type="submit">
+        Discover My Future
+    </button>
 
-            <select id="futureType">
+</form>
 
-                <option value="random">
-                    Surprise Me
-                </option>
-
-                <option value="successful">
-                    Successful Future
-                </option>
-
-                <option value="peaceful">
-                    Peaceful Future
-                </option>
-
-                <option value="funny">
-                    Funny Chaos Future
-                </option>
-
-                <option value="unexpected">
-                    Unexpected Future
-                </option>
-
-                <option value="comedy">
-                    Hard Luck Comedy
-                </option>
-
-            </select>
-
-            <button type="submit">
-                Discover My Future
-            </button>
-
-        </form>
 		
 		<div class="card" id="personalStoryCard">
     <h2>✨ My Personal Future</h2>
