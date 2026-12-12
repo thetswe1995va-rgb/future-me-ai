@@ -445,7 +445,11 @@ border: 1px solid rgba(167, 139, 250, 0.55);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     box-shadow: 0 4px 15px rgba(79, 70, 229, 0.12);
-    transition: all 0.25s ease;
+    transition: 
+    transform 0.2s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .quick-nav a:hover {
