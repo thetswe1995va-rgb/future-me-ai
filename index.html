@@ -1023,16 +1023,18 @@ document.getElementById("changePhotoBtn").style.display = "none";
 		const portraitBtn = document.getElementById("portraitBtn");
 
 portraitBtn.addEventListener("click", async function() {
-  const age = document.getElementById("age").value;
-  const skills = document.getElementById("skills").value;
-  const dream = document.getElementById("dream").value;
+ const job = document.getElementById("currentJob").value;
+const skills = document.getElementById("skills").value;
+const experience = document.getElementById("experience").value;
+const additionalInfo = document.getElementById("additionalInfo").value;
 
-  const prompt =
-    "Create a high-quality 3D cartoon portrait of a person aged " + age +
-    ". Their skills are " + skills +
-    ". Their future dream is " + dream +
-    ". Use expressive eyes, natural facial features, detailed 3D textures, and a beautiful cinematic background. Make the character's outfit and environment match their future dream.";
-
+const prompt =
+  "Create a high-quality 3D cartoon portrait of a person. " +
+  "Their current job is " + job +
+  ". Their skills are " + skills +
+  ". Their work experience is " + experience +
+  ". Their future goals and additional information are " + additionalInfo +
+  ". Use expressive eyes, natural facial features, detailed 3D textures, and a beautiful cinematic background. Make the character's outfit and environment match their future goals.";
   const output = document.getElementById("portraitPrompt");
 
   output.textContent = " Generating your portrait... Please wait.";
