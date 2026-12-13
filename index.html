@@ -1297,7 +1297,10 @@ qrSection.appendChild(qrTitle);
 qrSection.appendChild(qrContainer);
 messageCard.appendChild(qrSection);
 	// GENERATE FUTURE STORY QR
-const qrText = "https://thetswe1995va-rgb.github.io/future-me-ai/";
+
+const qrText = backendData.storyUrl ||
+    "https://thetswe1995va-rgb.github.io/future-me-ai/";
+
 
 try {
     if (typeof QRCode !== "undefined") {
@@ -1943,6 +1946,41 @@ personalLabels[3].textContent =
 }
 
 languageSelector.addEventListener("change", updateMainLanguage);
+
+const sharedStoryId = new URLSearchParams(window.location.search).get("id");
+
+if (sharedStoryId) {
+    const result = document.getElementById("result");
+    result.style.display = "block";
+    result.textContent = "✨ Loading your shared future story...";
+
+    fetch(BACKEND_URL + "?id=" + encodeURIComponent(sharedStoryId))
+        .then(response => response.json())
+        .then(data => {
+            result.classList.remove("loading");
+
+            if (data.success && data.story) {
+                result.textContent = "";
+
+                const title = document.createElement("h2");
+                title.textContent = "Your Shared Future Story";
+
+                const story = document.createElement("p");
+                story.textContent = data.story;
+                story.style.whiteSpace = "pre-line";
+
+                result.appendChild(title);
+                result.appendChild(story);
+            } else {
+                result.textContent = "Sorry, this story could not be found.";
+            }
+        })
+        .catch(error => {
+            result.classList.remove("loading");
+            result.textContent = "Unable to load this story. Please try again.";
+            console.error(error);
+        });
+}
 
 </script>
 
