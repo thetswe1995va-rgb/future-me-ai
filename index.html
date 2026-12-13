@@ -1302,14 +1302,23 @@ const qrText =
     "\nSkills: " + skills +
     "\nExperience: " + experience;
 
-new QRCode(qrContainer, {
-    text: qrText,
-    width: 150,
-    height: 150,
-    colorDark: "#111936",
-    colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.M
-});
+try {
+    if (typeof QRCode !== "undefined") {
+        new QRCode(qrContainer, {
+            text: qrText,
+            width: 150,
+            height: 150,
+            colorDark: "#111936",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.L
+        });
+    } else {
+        qrContainer.textContent = "QR Code unavailable";
+    }
+} catch (error) {
+    console.error("QR Code Error:", error);
+    qrContainer.textContent = "QR Code unavailable";
+}
 	const downloadButton = document.createElement("button");
 
 downloadButton.type = "button";
