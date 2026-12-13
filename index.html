@@ -1281,6 +1281,51 @@ downloadButton.onclick = async function() {
 };
 
 messageCard.appendChild(downloadButton);
+	// SHARE FUTURE CARD
+const shareButton = document.createElement("button");
+shareButton.type = "button";
+shareButton.textContent = "↗ Share My Future Card";
+
+shareButton.onclick = async function() {
+    try {
+        const canvas = await html2canvas(messageCard, {
+            backgroundColor: null,
+            scale: 2,
+            onclone: function(clonedDoc) {
+                clonedDoc.querySelectorAll(".message-card button")
+                    .forEach(button => button.style.display = "none");
+            }
+        });
+
+        const blob = await new Promise(resolve =>
+            canvas.toBlob(resolve, "image/png")
+        );
+
+        const file = new File(
+            [blob],
+            "My-Future-Message.png",
+            { type: "image/png" }
+        );
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+                title: "My Future Message",
+                text: "Discover my future story!",
+                files: [file]
+            });
+        } else {
+            alert("Image sharing is not supported here. Please use Download Future Card.");
+        }
+
+    } catch (error) {
+        if (error.name !== "AbortError") {
+            alert("Unable to share card. Please try again.");
+            console.error(error);
+        }
+    }
+};
+
+messageCard.appendChild(shareButton);
 result.appendChild(messageCard);
 
 submitButton.disabled = false;
