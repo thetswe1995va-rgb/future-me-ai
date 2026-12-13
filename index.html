@@ -1252,6 +1252,19 @@ signature.className = "future-signature";
 signature.textContent = "✦ YOUR FUTURE IS STILL BEING WRITTEN ✦";
 
 messageCard.appendChild(signature);
+	// FUTURE STORY QR CODE
+const qrSection = document.createElement("div");
+qrSection.className = "future-qr-section";
+
+const qrTitle = document.createElement("p");
+qrTitle.textContent = "✦ SCAN TO READ MY FUTURE ✦";
+
+const qrContainer = document.createElement("div");
+qrContainer.id = "futureQRCode";
+
+qrSection.appendChild(qrTitle);
+qrSection.appendChild(qrContainer);
+messageCard.appendChild(qrSection);
 	const downloadButton = document.createElement("button");
 
 downloadButton.type = "button";
