@@ -1192,12 +1192,15 @@ form.addEventListener("submit", async function(event) {
         language
     );
 
-    if (!backendData || !backendData.success || !backendData.story) {
-        submitButton.disabled = false;
-        submitButton.textContent = originalButtonText;
-		
-        return;
-    }
+   if (!backendData || !backendData.success || !backendData.story) {
+    document.getElementById("result").textContent =
+        backendData?.message || "Story generation failed. Please try again.";
+
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+
+    return;
+}
 
 
            
