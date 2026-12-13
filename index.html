@@ -1265,6 +1265,22 @@ qrContainer.id = "futureQRCode";
 qrSection.appendChild(qrTitle);
 qrSection.appendChild(qrContainer);
 messageCard.appendChild(qrSection);
+	// GENERATE FUTURE STORY QR
+const qrText =
+    "My Future Story\n\n" +
+    backendData.story +
+    "\n\nCurrent Occupation: " + currentJob +
+    "\nSkills: " + skills +
+    "\nExperience: " + experience;
+
+new QRCode(qrContainer, {
+    text: qrText,
+    width: 150,
+    height: 150,
+    colorDark: "#111936",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+});
 	const downloadButton = document.createElement("button");
 
 downloadButton.type = "button";
