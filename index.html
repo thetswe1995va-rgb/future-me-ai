@@ -6,7 +6,7 @@
 
     <title>Future Me AI</title>
 
-    <style>
+  if (data.success && data.story)  <style>
        * {
     box-sizing: border-box;
 }
@@ -1685,7 +1685,26 @@ async function sendToBackend(currentJob, skills, experience, additionalInfo, lan
         console.log("Backend response:", data);
 
         if (data.success && data.story) {
-            let aiStory = document.getElementById("aiStory");
+           const user = auth.currentUser;
+
+if (user) {
+    try {
+        await db.collection("users")
+            .doc(user.uid)
+            .collection("stories")
+            .add({
+                story: data.story,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                storyType: "personalStory"
+            });
+
+        console.log("Story saved to Private Gallery!");
+    } catch (saveError) {
+        console.error("Story save error:", saveError);
+    }
+}
+			
+			let aiStory = document.getElementById("aiStory");
 
             if (!aiStory) {
                 aiStory = document.createElement("p");
@@ -2018,6 +2037,7 @@ if (sharedStoryId) {
     </button>
 
     <p id="accountMessage"></p>
+	<div id="privateStoryList"></div>
 </div>
 
 	<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -2069,11 +2089,47 @@ const auth = firebase.auth();
         document.getElementById("accountMessage").textContent = error.message;
     }
 };
+		async function loadPrivateStories(user) {
+    const list = document.getElementById("privateStoryList");
+    list.innerHTML = "<p>Loading your stories...</p>";
+
+    try {
+        const snapshot = await db.collection("users")
+            .doc(user.uid)
+            .collection("stories")
+            .orderBy("createdAt", "desc")
+            .get();
+
+        list.innerHTML = "<h3>📚 My Saved Stories</h3>";
+
+        if (snapshot.empty) {
+            list.innerHTML += "<p>No saved stories yet.</p>";
+            return;
+        }
+
+        snapshot.forEach(doc => {
+            const item = document.createElement("div");
+            item.className = "saved-story-card";
+
+            const story = document.createElement("p");
+            story.textContent = doc.data().story;
+            story.style.whiteSpace = "pre-line";
+
+            item.appendChild(story);
+            list.appendChild(item);
+        });
+
+    } catch (error) {
+        list.textContent = "Unable to load stories: " + error.message;
+        console.error(error);
+    }
+}
 		auth.onAuthStateChanged(function(user) {
     const message = document.getElementById("accountMessage");
 
     if (user) {
         message.textContent = "Logged in: " + user.email;
+		loadPrivateStories(user);
         document.getElementById("registerBtn").style.display = "none";
         document.getElementById("loginBtn").style.display = "none";
         document.getElementById("logoutBtn").style.display = "block";
