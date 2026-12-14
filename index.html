@@ -2135,17 +2135,40 @@ const auth = firebase.auth();
             return;
         }
 
-        snapshot.forEach(doc => {
-            const item = document.createElement("div");
-            item.className = "saved-story-card";
+       snapshot.forEach(doc => {
+    const item = document.createElement("div");
+    item.className = "saved-story-card";
 
-            const story = document.createElement("p");
-            story.textContent = doc.data().story;
-            story.style.whiteSpace = "pre-line";
+    const story = document.createElement("p");
+    story.textContent = doc.data().story;
+    story.style.whiteSpace = "pre-line";
 
-            item.appendChild(story);
-            list.appendChild(item);
-        });
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "🗑️ Delete Story";
+
+    deleteButton.onclick = async function () {
+        if (!confirm("Are you sure you want to delete this story?")) {
+            return;
+        }
+
+        try {
+            await db.collection("users")
+                .doc(user.uid)
+                .collection("stories")
+                .doc(doc.id)
+                .delete();
+
+            item.remove();
+        } catch (error) {
+            alert("Delete failed: " + error.message);
+        }
+    };
+
+    item.appendChild(story);
+    item.appendChild(deleteButton);
+    list.appendChild(item);
+});
 
     } catch (error) {
         list.textContent = "Unable to load stories: " + error.message;
