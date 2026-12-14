@@ -2018,11 +2018,20 @@ if (sharedStoryId) {
         placeholder="Enter your email"
     >
 
+   <div style="position:relative;">
     <input
         type="password"
         id="accountPassword"
         placeholder="Enter your password"
+        style="width:100%; padding-right:45px;"
     >
+
+    <button
+        type="button"
+        id="togglePassword"
+        style="position:absolute; right:8px; top:50%; transform:translateY(-50%); width:auto; margin:0; padding:5px; background:transparent; color:white;"
+    >👁️</button>
+</div>
 
     <button type="button" id="registerBtn">
         Create Account
@@ -2058,6 +2067,17 @@ projectId:"future-me-ai-5fe88",
 	firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
+		document.getElementById("togglePassword").onclick = function () {
+    const password = document.getElementById("accountPassword");
+
+    if (password.type === "password") {
+        password.type = "text";
+        this.textContent = "🙈";
+    } else {
+        password.type = "password";
+        this.textContent = "👁️";
+    }
+};
 		const db = firebase.firestore();
 		document.getElementById("registerBtn").onclick = async function () {
     const email = document.getElementById("accountEmail").value.trim();
