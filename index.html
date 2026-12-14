@@ -2023,5 +2023,65 @@ if (sharedStoryId) {
 	<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+	<script>
+const firebaseConfig = {
+    apiKey:"AIzaSyAfJzfUL8ClxgDPA-UQGbbxWe_u_px5LEo",
+	authDomain:  "future-me-ai-5fe88.firebaseapp.com",
+projectId:"future-me-ai-5fe88",
+	storageBucket: "future-me-ai-5fe88.firebasestorage.app",
+	messagingSenderId: "218893280342",
+	appId: "1:218893280342:web:29f6375ec35df78b8407f7",
+  measurementId: "G-RWDB5SSSJK"
+};
+	firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+		const db = firebase.firestore();
+		document.getElementById("registerBtn").onclick = async function () {
+    const email = document.getElementById("accountEmail").value.trim();
+    const password = document.getElementById("accountPassword").value;
+
+    try {
+        await auth.createUserWithEmailAndPassword(email, password);
+        document.getElementById("accountMessage").textContent = "Account created successfully!";
+    } catch (error) {
+        document.getElementById("accountMessage").textContent = error.message;
+    }
+};
+		document.getElementById("loginBtn").onclick = async function () {
+    const email = document.getElementById("accountEmail").value.trim();
+    const password = document.getElementById("accountPassword").value;
+
+    try {
+        await auth.signInWithEmailAndPassword(email, password);
+        document.getElementById("accountMessage").textContent = "Login successful!";
+    } catch (error) {
+        document.getElementById("accountMessage").textContent = error.message;
+    }
+};
+		document.getElementById("logoutBtn").onclick = async function () {
+    try {
+        await auth.signOut();
+        document.getElementById("accountMessage").textContent = "Logged out successfully!";
+    } catch (error) {
+        document.getElementById("accountMessage").textContent = error.message;
+    }
+};
+		auth.onAuthStateChanged(function(user) {
+    const message = document.getElementById("accountMessage");
+
+    if (user) {
+        message.textContent = "Logged in: " + user.email;
+        document.getElementById("registerBtn").style.display = "none";
+        document.getElementById("loginBtn").style.display = "none";
+        document.getElementById("logoutBtn").style.display = "block";
+    } else {
+        message.textContent = "Please login or create an account.";
+        document.getElementById("registerBtn").style.display = "block";
+        document.getElementById("loginBtn").style.display = "block";
+        document.getElementById("logoutBtn").style.display = "none";
+    }
+});
+		<script>
 </body>
 </html>
