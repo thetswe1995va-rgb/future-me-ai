@@ -1989,6 +1989,35 @@ if (sharedStoryId) {
 
 
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-	
+	<!-- Private Story Gallery Login -->
+<div id="accountSection" class="card">
+    <h2>🔐 My Private Gallery</h2>
+
+    <input
+        type="email"
+        id="accountEmail"
+        placeholder="Enter your email"
+    >
+
+    <input
+        type="password"
+        id="accountPassword"
+        placeholder="Enter your password"
+    >
+
+    <button type="button" id="registerBtn">
+        Create Account
+    </button>
+
+    <button type="button" id="loginBtn">
+        Login
+    </button>
+
+    <button type="button" id="logoutBtn" style="display:none;">
+        Logout
+    </button>
+
+    <p id="accountMessage"></p>
+</div>
 </body>
 </html>
