@@ -1900,21 +1900,22 @@ function updateMainLanguage() {
     const isMyanmar = languageSelector.value === "my";
 
    const labels = document.querySelectorAll("#futureForm .label:not(:first-child)");
-    const skillsInput = document.getElementById("skills");
-    const dreamInput = document.getElementById("dream");
-    const ageInput = document.getElementById("age");
-    const futureType = document.getElementById("futureType");
-    const submitButton = document.querySelector('#futureForm button[type="submit"]');
+   const currentJobInput = document.getElementById("currentJob");
+const skillsInput = document.getElementById("skills");
+const experienceInput = document.getElementById("experience");
+const additionalInfoInput = document.getElementById("additionalInfo");
+const futureType = document.getElementById("futureType");
+const submitButton = document.querySelector('#futureForm button[type="submit"]');
 
-    labels[0].textContent = isMyanmar ? "သင့်အသက်" : "Your Age";
-    labels[1].textContent = isMyanmar ? "သင့်ကျွမ်းကျင်မှုများ" : "Your Skills";
-    labels[2].textContent = isMyanmar ? "သင့်အနာဂတ်အိပ်မက်" : "Your Future Dream";
-    labels[3].textContent = isMyanmar ? "သင့်အနာဂတ်ကို ရွေးချယ်ပါ" : "Choose Your Future";
+  labels[0].textContent = isMyanmar ? "လက်ရှိအလုပ်အကိုင်" : "Your Current Occupation";
+labels[1].textContent = isMyanmar ? "ကျွမ်းကျင်မှုနှင့် အတွေ့အကြုံ" : "Your Skills & Experience";
+labels[2].textContent = isMyanmar ? "လုပ်သက်နှစ်" : "Years of Experience";
+labels[3].textContent = isMyanmar ? "အခြားအချက်အလက် (ရွေးချယ်နိုင်သည်)" : "Additional Information (Optional)";
 
-    ageInput.placeholder = isMyanmar ? "အသက်ထည့်ပါ" : "Enter your age";
-    skillsInput.placeholder = isMyanmar ? "သင့်ကျွမ်းကျင်မှုနှင့် အတွေ့အကြုံများ" : "Your skills and experience";
-    dreamInput.placeholder = isMyanmar ? "အနာဂတ်မှာ ဘာဖြစ်ချင်ပါသလဲ?" : "What do you want to become?";
-
+currentJobInput.placeholder = isMyanmar ? "ဥပမာ - အင်ဂျင်နီယာ၊ ဆရာ၊ စီးပွားရေးလုပ်ငန်းရှင်" : "e.g. Engineer, Teacher, Business Owner";
+skillsInput.placeholder = isMyanmar ? "သင့်ကျွမ်းကျင်မှုများကို ဖော်ပြပါ" : "Describe your skills and what you can do...";
+experienceInput.placeholder = isMyanmar ? "ဥပမာ - ၅ နှစ်" : "e.g. 5";
+additionalInfoInput.placeholder = isMyanmar ? "သင့်အခြေအနေနှင့်ပတ်သက်၍ အခြားအချက်အလက်များ" : "Anything else about your current situation...";
     const options = isMyanmar
         ? ["အံ့ဩစရာ အနာဂတ်", "အောင်မြင်သော အနာဂတ်", "အေးချမ်းသော အနာဂတ်", "ရယ်စရာ အနာဂတ်", "မထင်မှတ်ထားသော အနာဂတ်", "ဟာသနှောသော အနာဂတ်"]
         : ["Surprise Me", "Successful Future", "Peaceful Future", "Funny Chaos Future", "Unexpected Future", "Hard Luck Comedy"];
